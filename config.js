@@ -2,7 +2,7 @@
 window.C={
  to:"Tita and Tito",
  from:"Dhymple",
- music:"music/song.mp3",
+ music:"musicsong.mp3",
  wishes:[
   "I wish you both good health, happiness, and peace.",
   "May your home always be filled with love and laughter.",
