@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Christmas Gift for You</title>
+<meta name="claude:search" content="A Christmas letter for family, with heartfelt wishes and background music.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--red:#7a1228;--cream:#f8ead6;--green:#2d5c41}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:16px;overflow-x:hidden;font-family:'Patrick Hand',cursive;color:var(--red);background:repeating-linear-gradient(90deg,#f3d9bd 0 38px,#f6e1c9 38px 62px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{width:100%;max-width:520px;position:relative;z-index:1}
+#letter{min-height:600px;border:12px double var(--red);border-radius:6px;text-align:left;padding:34px 28px}
+#letter h1{text-align:center;margin:8px 0 14px}
+#letter .sub{text-align:center}
+#body{white-space:pre-line;text-align:left;font-size:1.15rem;line-height:1.65;flex:1}
+#letter button{align-self:center}
+#wl{margin:12px 0}
+
+section{display:none;background:var(--cream);border-radius:22px;padding:24px 20px;min-height:600px;text-align:center;box-shadow:0 10px 30px #5a2a1a33;flex-direction:column;align-items:center;gap:14px}
+section.on{display:flex;animation:in .6s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h1{font:700 2.1rem 'Dancing Script',cursive}
+.sub{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+button,.btn{font:1rem 'Patrick Hand',cursive;letter-spacing:.14em;text-transform:uppercase;background:var(--red);color:var(--cream);border:0;border-radius:30px;padding:10px 24px;cursor:pointer;text-decoration:none}
+.home{margin-top:auto}
+button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--green)}
+.snow{position:fixed;top:-10px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translate(30px,110vh)}}
+#env svg{width:100%;margin-top:60px}
+#flap{transform-origin:170px 150px;transition:transform .7s}
+#card{opacity:0;transition:transform .9s .5s,opacity .1s .5s}
+.open #flap{transform:scaleY(-1)}
+.open #card{opacity:1;transform:translateY(-105px)}
+.sample{font-size:.8rem;opacity:.65}
+</style>
+<main>
+<section id="env" class="on">
+ <h1>A little Christmas letter</h1>
+ <svg viewBox="0 0 340 380" aria-label="Envelope">
+  <rect x="30" y="150" width="280" height="190" rx="12" fill="#5e0d1f"/>
+  <path id="flap" d="M30 151 L170 250 L310 151Z" fill="#8d1d34"/>
+  <g id="card"><rect x="55" y="165" width="230" height="165" rx="8" fill="#fffaf0" stroke="#2d5c41" stroke-width="6" stroke-dasharray="14 8"/>
+   <text x="170" y="205" text-anchor="middle" font-size="16" fill="#7a1228">for</text>
+   <text x="170" y="238" text-anchor="middle" font-size="28" fill="#7a1228" font-family="Dancing Script" data-t="to"></text>
+   <text x="170" y="270" text-anchor="middle" font-size="16" fill="#7a1228">with love, <tspan data-t="from"></tspan></text></g>
+  <path d="M30 160 L170 260 L310 160 V328 Q310 340 298 340 H42 Q30 340 30 328Z" fill="#7a1228"/>
+  <g fill="#fff"><path d="M170 282c-20-34-62-32-54-6 6 18 34 14 54 6zM170 282c20-34 62-32 54-6-6 18-34 14-54 6z"/><path d="M168 284l-30 42 16-2 6 14 14-52zM172 284l30 42-16-2-6 14-14-52z"/><circle cx="170" cy="282" r="11"/></g>
+ </svg>
+ <button id="openBtn" class="home">Open your letter</button>
+</section>
+
+<style>
+#wl{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;position:relative;padding-bottom:34px}
+#wl::after{content:"";position:absolute;bottom:0;width:34px;height:36px;background:#6b4027}
+.wish{background:var(--green);color:#fff6e8;border-radius:40px;padding:9px 16px;line-height:1.2;min-height:56px;display:grid;place-items:center;position:relative;z-index:1}
+.wish:nth-child(1){width:60%}.wish:nth-child(2){width:70%}.wish:nth-child(3){width:80%}.wish:nth-child(4){width:90%}.wish:nth-child(n+5){width:100%}
+.star{font-size:2.8rem;line-height:.8;color:#f4b23e}
+</style>
+<section id="wishes"><h1>Christmas Wishes</h1><p class="sub">What I wish for you</p><div><div class="star" aria-hidden="true">★</div></div><div id="wl"></div><button class="home">Back to letter</button></section>
+
+
+
+<section id="letter"><p class="sub">A Christmas letter</p><h1>Merry Christmas!</h1><p id="body"></p><p style="align-self:flex-end">With love,<br><span data-t="from"></span></p><button id="wishesBtn">Read our Christmas wishes</button></section>
+</main>
+<style>#music{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:2;padding:8px 14px;font-size:.85rem}</style>
+<button id="music" hidden></button>
+<audio id="bgm" loop preload="auto"></audio>
+<script src="config.js"></script>
+<script>
+const C=window.C;
+const bgm=document.getElementById('bgm'),mb=document.getElementById('music');
+const label=()=>{mb.textContent=bgm.paused?'♪ Music off':'♪ Music on';mb.setAttribute('aria-pressed',!bgm.paused)};
+bgm.onplay=bgm.onpause=label;bgm.volume=.5;
+bgm.oncanplay=()=>{mb.hidden=false;label()};
+bgm.src=C.music||'music/song.mp3';
+mb.onclick=()=>bgm.paused?bgm.play():bgm.pause();
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+all('[data-t]').forEach(e=>e.textContent=C[e.dataset.t]);
+
+$('#body').textContent=C.letter;
+const el=(p,c,h)=>{const d=document.createElement('div');d.className=c;d.append(...h);$(p).append(d)};
+C.wishes.forEach(w=>el('#wl','wish',[w]));
+
+const show=id=>{all('section').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)};
+$('#openBtn').onclick=e=>{bgm.play().catch(()=>{});e.target.disabled=true;$('#env').classList.add('open');setTimeout(()=>show('letter'),1500)};
+$('#wishesBtn').onclick=()=>show('wishes');
+all('.home').forEach(b=>{if(b.id!=='openBtn')b.onclick=()=>show('letter')});
+for(let i=0;i<30;i++){const s=document.createElement('i');s.className='snow';s.style.cssText=`left:${Math.random()*100}vw;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*12}s`;document.body.append(s)}
+</script></body></html>
